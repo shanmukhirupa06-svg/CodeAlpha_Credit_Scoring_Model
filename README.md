@@ -1,28 +1,59 @@
-# Import required functions
-from sklearn.metrics import roc_curve, auc
+Credit Scoring Model
 
-# Calculate ROC curve values
-fpr, tpr, thresholds = roc_curve(y_test, y_probability)
+Project Description
 
-# Calculate AUC
-roc_auc_value = auc(fpr, tpr)
+This project uses Machine Learning to predict the credit risk of customers. It classifies customers into two categories: Good Credit and Bad Credit.
 
-# Draw ROC curve
-plt.figure(figsize=(7, 5))
+Dataset
 
-plt.plot(
-    fpr,
-    tpr,
-    label=f"ROC Curve (AUC = {roc_auc_value:.2f})"
-)
+- Dataset Name: German Credit Dataset
+- Source: UCI Machine Learning Repository
+- Total Records: 1000
+- Original Input Features: 20
 
-# Draw random classifier line
-plt.plot([0, 1], [0, 1], linestyle="--", label="Random Classifier")
+Technologies Used
 
-plt.xlabel("False Positive Rate")
-plt.ylabel("True Positive Rate")
-plt.title("ROC Curve - Credit Scoring Model")
+- Python
+- Jupyter Notebook
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
 
-plt.legend()
-plt.grid()
-plt.show()
+Machine Learning Algorithm
+
+Logistic Regression was used for credit risk classification.
+
+Data Preprocessing
+
+- Checked and handled missing values using SimpleImputer.
+- Converted categorical data into numerical form using OneHotEncoder.
+- Scaled numerical data using StandardScaler.
+
+Feature Engineering
+
+Created a new feature called "credit_amount_per_month" using credit amount and credit duration to provide additional financial information to the model.
+
+Model Training
+
+- Training Data: 80%
+- Testing Data: 20%
+- Algorithm: Logistic Regression
+
+Model Evaluation
+
+- Original Model Accuracy: 70.5%
+- Improved Model Accuracy: 71.5%
+- Improved Model ROC-AUC Score: 0.7615
+- Evaluation Metrics: Precision, Recall, F1-score and ROC-AUC.
+- ROC Curve was generated to visualize model performance.
+
+
+Output
+
+The model predicts whether a customer's credit risk is Good Credit or Bad Credit.
+
+Conclusion
+
+This project demonstrates how Machine Learning can be used for credit risk classification using financial data, feature engineering and model evaluation techniques.
